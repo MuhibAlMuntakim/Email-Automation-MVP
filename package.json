@@ -1,0 +1,23 @@
+{
+  "name": "24baba-email-outreach-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local outreach dashboard for 24baba car rental partnership emails.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "import": "node scripts/import-xlsx.js",
+    "check-replies": "node scripts/check-replies.js",
+    "send-followups": "node scripts/send-followups.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "imapflow": "^1.0.164",
+    "mailparser": "^3.7.2",
+    "nodemailer": "^6.9.16",
+    "uuid": "^11.0.3",
+    "xlsx": "^0.18.5"
+  }
+}

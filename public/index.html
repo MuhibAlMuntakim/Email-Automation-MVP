@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>24baba Outreach</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">24baba Partnerships</p>
+        <h1>Car Rental Outreach</h1>
+      </div>
+      <div class="top-actions">
+        <button id="importBtn" class="button secondary">Import XLSX</button>
+        <button id="checkRepliesBtn" class="button secondary">Check Replies</button>
+        <button id="sendFollowupsBtn" class="button primary">Send Due Follow-ups</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="configBanner" class="notice hidden"></section>
+
+      <section class="stats-grid" aria-label="Campaign statistics">
+        <article class="stat"><span>Total</span><strong id="statTotal">0</strong></article>
+        <article class="stat"><span>Drafts</span><strong id="statDrafts">0</strong></article>
+        <article class="stat"><span>Sent</span><strong id="statSent">0</strong></article>
+        <article class="stat"><span>Replies</span><strong id="statReplies">0</strong></article>
+        <article class="stat urgent"><span>Follow-up Due</span><strong id="statFollowUpDue">0</strong></article>
+        <article class="stat"><span>Follow-ups Sent</span><strong id="statFollowUpsSent">0</strong></article>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-wrap">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Company, person, email, status">
+        </div>
+        <label>
+          Status
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="followed-up">Followed-up</option>
+            <option value="replied">Replied</option>
+            <option value="failed">Failed</option>
+          </select>
+        </label>
+        <label>
+          Confidence
+          <select id="confidenceFilter">
+            <option value="">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="workspace">
+        <div class="table-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Recipients</h2>
+              <p id="recordCount">0 contacts</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                  <th>Confidence</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="contactsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="preview-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Email Preview</h2>
+              <p id="previewMeta">Select a recipient</p>
+            </div>
+          </div>
+          <div id="previewEmpty" class="empty-state">Choose a company to review the personalized subject and body before sending.</div>
+          <div id="previewContent" class="preview-content hidden">
+            <div class="field">
+              <span>To</span>
+              <strong id="previewTo"></strong>
+            </div>
+            <div class="field">
+              <span>Subject</span>
+              <strong id="previewSubject"></strong>
+            </div>
+            <pre id="previewBody"></pre>
+            <div class="preview-actions">
+              <button id="sendSelectedBtn" class="button primary">Send Initial Email</button>
+              <button id="followSelectedBtn" class="button secondary">Send Follow-up</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="activity-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Activity</h2>
+            <p>Latest campaign events</p>
+          </div>
+        </div>
+        <div id="activityList" class="activity-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
